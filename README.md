@@ -55,13 +55,20 @@ Team names are kept in the fact table, because one country (NOC) can have severa
 ![Semantic model](Images/semantic-model-screenshot-olympic-games.jpg)
 
 ## DAX measures
+**% of Female Athletes:** The share of athletes in the current selection who are female.
 ```dax
 % of Female Athletes =
 DIVIDE ( [Number of Female Athletes], [Number of Athletes] )
+```
 
+**% of Male Athletes:** The share of athletes in the current selection who are male.
+```dax
 % of Male Athletes =
 DIVIDE ( [Number of Male Athletes], [Number of Athletes] )
+```
 
+**All Medals Won:** Counts every gold, silver and bronze medal won by athletes. Team events count once per team member.
+```dax
 All Medals Won =
 COUNTROWS (
     FILTER (
@@ -69,28 +76,46 @@ COUNTROWS (
         fact_athlete_game_event[medal] IN { "Gold", "Silver", "Bronze" }
     )
 )
+```
 
+**Medal Win Percentage:** The share of athlete participations that won a medal.
+```dax
 Medal Win Percentage =
 DIVIDE ( [All Medals Won], COUNTROWS ( fact_athlete_game_event ) )
+```
 
+**Number of Athletes:** Counts the distinct athletes in the current selection. An athlete who competed in several events or Games is counted once.
+```dax
 Number of Athletes =
 DISTINCTCOUNT ( fact_athlete_game_event[athlete_id] )
+```
 
+**Number of Distinct Events:** Counts the distinct events in the current selection. An event held at several Games is counted once.
+```dax
 Number of Distinct Events =
 DISTINCTCOUNT ( fact_athlete_game_event[event_id] )
+```
 
+**Number of Female Athletes:** Counts the distinct female athletes in the current selection.
+```dax
 Number of Female Athletes =
 CALCULATE (
     DISTINCTCOUNT ( fact_athlete_game_event[athlete_id] ),
     dim_athlete[gender] = "F"
 )
+```
 
+**Number of Male Athletes:** Counts the distinct male athletes in the current selection.
+```dax
 Number of Male Athletes =
 CALCULATE (
     DISTINCTCOUNT ( fact_athlete_game_event[athlete_id] ),
     dim_athlete[gender] = "M"
 )
+```
 
+**Number of Participating Countries:** Counts the regions in the current selection, skipping NA and blank values.
+```dax
 Number of Participating Countries =
 COUNTROWS (
     FILTER (
@@ -98,14 +123,13 @@ COUNTROWS (
         dim_country[region] <> "NA" && NOT ( ISBLANK ( dim_country[region] ) )
     )
 )
+```
 
+**Number of Sports:** Counts the sports that have at least one athlete in the current selection. Sports with no participations are excluded.
+```dax
 Number of Sports =
 COUNTROWS ( SUMMARIZE ( fact_athlete_game_event, dim_event[sport] ) )
 ```
-
-- **Medal Win Percentage:** The share of athlete participations that won a medal. Team events count once per team member.
-- **Number of Participating Countries:** Counts the regions in the current filter, skipping NA and blank values.
-- **Number of Sports:** Counts the sports that have at least one athlete in the current filter. Sports with no participations are excluded.
 
 ## Report features
 **Summary page**
