@@ -21,9 +21,9 @@ The Olympics have grown from 12 countries in 1896 to over 200 today. This projec
 ## Key insights derived
 - **Growth:** The number of participating countries rose from 12 in 1896 to 204 in 2016.
 - **Gender:** Female athletes made up 2% of participants in 1900 and 38% by around 2000.
-- **Sports:** Across all Games from 1896 to 2016, athletics has the most athletes (22,053), followed by swimming (8,761) and rowing (7,684).
-- **Countries:** Across all Games from 1896 to 2016, the USA has the most athletes (9,652), followed by Germany (7,541).
-- **Medals:** Michael Phelps won the most medals of any athlete between 1896 and 2016, with 28.
+- **Sports:** Over the 120 years from 1896 to 2016, athletics has the most athletes (22,053), followed by swimming (8,761) and rowing (7,684).
+- **Countries:** Over the same period, the USA has the most athletes (9,652), followed by Germany (7,541).
+- **Medals:** Michael Phelps is the most decorated Olympian in the dataset, with 28 medals.
 
 ## Report pages
 The report has two pages: a summary of the key insights and a detailed table of the Olympic athletes.
@@ -55,13 +55,13 @@ Team names are kept in the fact table, because one country (NOC) can have severa
 ![Semantic model](Images/semantic-model-screenshot-olympic-games.jpg)
 
 ## DAX measures
-**% of Female Athletes:** The share of athletes in the current selection who are female.
+**% of Female Athletes:** The percentage of athletes who are female, based on the current filters.
 ```dax
 % of Female Athletes =
 DIVIDE ( [Number of Female Athletes], [Number of Athletes] )
 ```
 
-**% of Male Athletes:** The share of athletes in the current selection who are male.
+**% of Male Athletes:** The percentage of athletes who are male, based on the current filters.
 ```dax
 % of Male Athletes =
 DIVIDE ( [Number of Male Athletes], [Number of Athletes] )
@@ -114,7 +114,7 @@ CALCULATE (
 )
 ```
 
-**Number of Participating Countries:** Counts the regions in the current selection, skipping NA and blank values.
+**Number of Participating Countries:** Counts the distinct regions that took part, based on the current filters. NA and blank values are excluded.
 ```dax
 Number of Participating Countries =
 COUNTROWS (
@@ -125,7 +125,7 @@ COUNTROWS (
 )
 ```
 
-**Number of Sports:** Counts the sports that have at least one athlete in the current selection. Sports with no participations are excluded.
+**Number of Sports:** Counts the distinct sports that have at least one athlete, based on the current filters. Sports with no participations are excluded.
 ```dax
 Number of Sports =
 COUNTROWS ( SUMMARIZE ( fact_athlete_game_event, dim_event[sport] ) )
