@@ -2,12 +2,12 @@
 
 An interactive Power BI report that explores Olympic athletes, medals, sports and countries from 1896 to 2016.
 
-**[View the live report](https://app.powerbi.com/view?r=eyJrIjoiNWNjNTA5ZDktOGQ2MS00MDIxLThjMTktZmZmNDdiMjExNjhlIiwidCI6IjkxMWFiMzZiLWVjMGUtNGM5Ny04ZjJlLWVlNWY5NTQ3MzRmMiJ9)**
+**[View the live report](https://app.powerbi.com/view?r=eyJrIjoiNWRlNjE4Y2QtNjJmOS00M2MyLThiMGEtZjJjOTYzZWY2NWJkIiwidCI6IjkxMWFiMzZiLWVjMGUtNGM5Ny04ZjJlLWVlNWY5NTQ3MzRmMiJ9)**
 
 > [!TIP]
 > **▶️ Play the video for a quick tour of the report**
 
-https://github.com/user-attachments/assets/6d545e6b-33bb-43aa-b149-fa90f13a43de
+[DRAG THE .MP4 HERE WHEN EDITING ON GITHUB]
 
 ## Project overview
 The Olympics have grown from 12 countries in 1896 to over 200 today. This project looks at who competes, where they come from and how medals are won. It answers questions such as:
