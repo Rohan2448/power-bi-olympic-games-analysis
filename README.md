@@ -7,7 +7,7 @@ An interactive Power BI report that explores Olympic athletes, medals, sports an
 > [!TIP]
 > **▶️ Play the video for a quick tour of the report**
 
-[DRAG THE .MP4 HERE WHEN EDITING ON GITHUB]
+https://github.com/user-attachments/assets/103debf5-c847-436e-91dd-136f98165559
 
 ## Project overview
 The Olympics have grown from 12 countries in 1896 to over 200 today. This project looks at who competes, where they come from and how medals are won. It answers questions such as:
