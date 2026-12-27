@@ -2,7 +2,7 @@
 
 An interactive Power BI report that explores Olympic athletes, medals, sports and countries from 1896 to 2016.
 
-**[View the live report](https://app.powerbi.com/view?r=eyJrIjoiN2M3MDFlZTEtNzdjNS00ODVlLWIyOTgtOWIxMjJhZTI0OTg5IiwidCI6IjkxMWFiMzZiLWVjMGUtNGM5Ny04ZjJlLWVlNWY5NTQ3MzRmMiJ9)**
+**[View the live report](https://app.powerbi.com/view?r=eyJrIjoiYzYwNTUwMjUtZDU2OS00ODkyLThlM2QtYTVlN2I0MjE4ZWQ5IiwidCI6IjkxMWFiMzZiLWVjMGUtNGM5Ny04ZjJlLWVlNWY5NTQ3MzRmMiJ9)**
 
 > [!TIP]
 > **▶️ Play the video for a quick tour of the report**
